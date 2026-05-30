@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>台中市垃圾處理危機與未來十年解決方案（2026-2036）</title>
+<style>
+  :root {
+    --primary-dark: #1b5e20;
+    --primary: #2e7d32;
+    --primary-light: #4caf50;
+    --primary-lighter: #81c784;
+    --primary-bg: #e8f5e9;
+    --accent: #ff6f00;
+    --accent-light: #fff3e0;
+    --danger: #c62828;
+    --danger-light: #ffebee;
+    --warning: #f57f17;
+    --warning-light: #fffde7;
+    --text: #212121;
+    --text-secondary: #616161;
+    --bg: #ffffff;
+    --bg-alt: #fafafa;
+    --border: #e0e0e0;
+    --shadow: 0 2px 8px rgba(0,0,0,0.1);
+    --shadow-lg: 0 4px 24px rgba(0,0,0,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: "Microsoft JhengHei", "Noto Sans TC", "Helvetica Neue", Arial, sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.8;
+    font-size: 16px;
+  }
+
+  /* Cover Section */
+  .cover {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-light) 100%);
+    color: #fff;
+    padding: 80px 20px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.3;
+  }
+  .cover-content { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+  .cover h1 { font-size: 2.6em; font-weight: 700; margin-bottom: 12px; letter-spacing: 2px; text-shadow: 0 2px 8px rgba(0,0,0,0.2); }
+  .cover .subtitle { font-size: 1.3em; opacity: 0.92; margin-bottom: 16px; font-weight: 300; }
+  .cover .date { font-size: 1em; opacity: 0.7; margin-bottom: 40px; }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+  }
+  .hero-stat {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 16px;
+    padding: 24px 32px;
+    min-width: 220px;
+    transition: transform 0.2s;
+  }
+  .hero-stat:hover { transform: translateY(-4px); }
+  .hero-stat .number { font-size: 2.4em; font-weight: 700; display: block; line-height: 1.2; }
+  .hero-stat .label { font-size: 0.95em; opacity: 0.85; margin-top: 4px; }
+
+  /* Navigation / TOC */
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  .toc {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px 40px;
+    margin: 40px auto;
+    max-width: 960px;
+  }
+  .toc h2 { color: var(--primary-dark); font-size: 1.5em; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 2px solid var(--primary-lighter); }
+  .toc ol { padding-left: 24px; }
+  .toc li { margin: 8px 0; }
+  .toc a { color: var(--primary); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .toc a:hover { color: var(--primary-dark); text-decoration: underline; }
+
+  /* Sections */
+  .section {
+    max-width: 960px;
+    margin: 0 auto 48px;
+    padding: 0 24px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
+    border-bottom: 3px solid var(--primary);
+  }
+  .section-number {
+    background: var(--primary);
+    color: #fff;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.1em;
+    flex-shrink: 0;
+  }
+  .section-header h2 { color: var(--primary-dark); font-size: 1.6em; }
+
+  h3 { color: var(--primary); font-size: 1.2em; margin: 24px 0 12px; padding-left: 12px; border-left: 4px solid var(--primary-lighter); }
+  h4 { color: var(--text); font-size: 1.05em; margin: 16px 0 8px; }
+
+  p { margin-bottom: 12px; text-align: justify; }
+
+  ul, ol { margin: 8px 0 16px 24px; }
+  li { margin: 4px 0; }
+
+  /* Alert boxes */
+  .alert {
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    border-left: 5px solid;
+  }
+  .alert-danger { background: var(--danger-light); border-color: var(--danger); }
+  .alert-warning { background: var(--warning-light); border-color: var(--warning); }
+  .alert-info { background: #e3f2fd; border-color: #1565c0; }
+  .alert-success { background: var(--primary-bg); border-color: var(--primary); }
+  .alert strong { display: block; margin-bottom: 4px; }
+
+  /* Stat cards */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+  }
+  .stat-card {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: box-shadow 0.2s;
+  }
+  .stat-card:hover { box-shadow: var(--shadow-lg); }
+  .stat-card .stat-value { font-size: 2em; font-weight: 700; color: var(--primary-dark); }
+  .stat-card .stat-label { font-size: 0.9em; color: var(--text-secondary); margin-top: 4px; }
+  .stat-card.danger .stat-value { color: var(--danger); }
+  .stat-card.warning .stat-value { color: var(--warning); }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; margin: 16px 0; border-radius: 8px; box-shadow: var(--shadow); }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95em; }
+  thead th {
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  tbody td { padding: 10px 16px; border-bottom: 1px solid var(--border); }
+  tbody tr:nth-child(even) { background: #f5f5f5; }
+  tbody tr:hover { background: var(--primary-bg); }
+
+  /* Plant cards */
+  .plant-card {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    margin: 20px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .plant-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 6px;
+    height: 100%;
+    background: var(--primary);
+  }
+  .plant-card h3 { border: none; padding-left: 0; margin-top: 0; font-size: 1.3em; }
+  .plant-card .plant-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 12px 0;
+  }
+  .plant-card .plant-meta span {
+    background: var(--primary-bg);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    color: var(--primary-dark);
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding: 20px 0;
+    margin: 24px 0;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, var(--primary-dark), var(--primary-light));
+    border-radius: 2px;
+  }
+  .timeline-item {
+    position: relative;
+    padding: 0 0 32px 72px;
+  }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-dot {
+    position: absolute;
+    left: 18px;
+    top: 4px;
+    width: 28px;
+    height: 28px;
+    background: var(--primary);
+    border-radius: 50%;
+    border: 4px solid var(--primary-bg);
+    z-index: 1;
+  }
+  .timeline-dot.active { background: var(--accent); }
+  .timeline-year {
+    font-size: 1.3em;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 4px;
+  }
+  .timeline-content {
+    background: var(--bg-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-top: 8px;
+  }
+  .timeline-content ul { margin: 8px 0 0 16px; }
+
+  /* Comparison section */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+  }
+  .compare-card {
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .compare-card .card-header {
+    background: var(--primary);
+    color: #fff;
+    padding: 12px 16px;
+    font-size: 1.1em;
+    font-weight: 600;
+    text-align: center;
+  }
+  .compare-card .card-body { padding: 16px; }
+  .compare-card .card-body li { margin: 6px 0; }
+
+  /* Sources */
+  .sources { background: var(--bg-alt); border-radius: 12px; padding: 24px 32px; margin: 20px 0; }
+  .sources a { color: var(--primary); word-break: break-all; }
+  .sources li { margin: 6px 0; font-size: 0.93em; }
+
+  /* Back to top */
+  .back-to-top {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    width: 48px;
+    height: 48px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.4em;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .back-to-top.show { opacity: 1; visibility: visible; }
+  .back-to-top:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+  /* Footer */
+  .footer {
+    background: var(--primary-dark);
+    color: rgba(255,255,255,0.8);
+    text-align: center;
+    padding: 24px;
+    margin-top: 48px;
+    font-size: 0.9em;
+  }
+
+  /* Print */
+  @media print {
+    .cover { padding: 40px 20px; }
+    .hero-stat { border: 1px solid #ccc; background: #f5f5f5; }
+    .back-to-top { display: none; }
+    .section { break-inside: avoid; }
+    body { font-size: 12pt; }
+    .cover h1 { font-size: 24pt; color: #000; }
+    thead th { background: #333 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    tbody tr:nth-child(even) { background: #f0f0f0 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .cover h1 { font-size: 1.8em; }
+    .cover .subtitle { font-size: 1em; }
+    .hero-stats { gap: 12px; }
+    .hero-stat { min-width: 160px; padding: 16px 20px; }
+    .hero-stat .number { font-size: 1.8em; }
+    .section-header h2 { font-size: 1.3em; }
+    .toc { padding: 20px 24px; }
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    .timeline::before { left: 20px; }
+    .timeline-item { padding-left: 56px; }
+    .timeline-dot { left: 8px; }
+    table { font-size: 0.85em; }
+    thead th, tbody td { padding: 8px 10px; }
+  }
+
+  @media (max-width: 480px) {
+    .stat-grid { grid-template-columns: 1fr; }
+    .compare-grid { grid-template-columns: 1fr; }
+    .hero-stat { min-width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Cover -->
+<header class="cover" id="top">
+  <div class="cover-content">
+    <h1>台中市垃圾處理危機<br>與未來十年解決方案</h1>
+    <p class="subtitle">從焚化量能缺口到循環經濟轉型的完整分析（2026-2036）</p>
+    <p class="date">報告日期：2026 年 5 月</p>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="number">200+ 噸</span>
+        <span class="label">每日焚化量能缺口</span>
+      </div>
+      <div class="hero-stat">
+        <span class="number">45 萬噸</span>
+        <span class="label">大里垃圾山堆積量</span>
+      </div>
+      <div class="hero-stat">
+        <span class="number">94 億</span>
+        <span class="label">文山新廠 BOT 經費</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- TOC -->
+<nav class="toc container">
+  <h2>目錄</h2>
+  <ol>
+    <li><a href="#sec1">危機總覽</a></li>
+    <li><a href="#sec2">三座焚化廠現況</a></li>
+    <li><a href="#sec3">應急措施與短期對策</a></li>
+    <li><a href="#sec4">廚餘危機</a></li>
+    <li><a href="#sec5">非法棄置與環保犯罪</a></li>
+    <li><a href="#sec6">跨縣市合作困境</a></li>
+    <li><a href="#sec7">未來十年關鍵時程表</a></li>
+    <li><a href="#sec8">解決方案分析</a></li>
+    <li><a href="#sec9">與其他縣市比較</a></li>
+    <li><a href="#sec10">環保團體與公民觀點</a></li>
+    <li><a href="#sec11">結論與建議</a></li>
+    <li><a href="#sources">資料來源</a></li>
+  </ol>
+</nav>
+
+<!-- Section 1 -->
+<section class="section" id="sec1">
+  <div class="section-header">
+    <div class="section-number">1</div>
+    <h2>危機總覽</h2>
+  </div>
+
+  <p>台中市作為台灣第二大城市，人口超過 280 萬人，每日垃圾處理問題已從「量能不足」演變為「全面性危機」。三座焚化廠設計處理量合計僅 2,100 噸，卻要面對每日 2,200 至 2,340 噸的垃圾產生量，缺口達 200 至 287 噸。</p>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-value">2,200-2,340</div>
+      <div class="stat-label">每日垃圾產生量（噸）</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">2,100</div>
+      <div class="stat-label">三廠設計處理量（噸/日）</div>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-value">200-287</div>
+      <div class="stat-label">每日處理缺口（噸）</div>
+    </div>
+    <div class="stat-card danger">
+      <div class="stat-value">45 萬</div>
+      <div class="stat-label">大里垃圾山（噸）</div>
+    </div>
+  </div>
+
+  <h3>大里掩埋場——全台最大垃圾山</h3>
+  <p>大里掩埋場的垃圾堆積量在短短數年間呈現失控般的成長，已成為全台規模最大的垃圾山：</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>年份</th><th>堆積量</th><th>備註</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2019 年</td><td>2.18 萬噸</td><td>尚在可控範圍</td></tr>
+        <tr><td>2023 年</td><td>25 萬噸</td><td>四年暴增超過 10 倍</td></tr>
+        <tr><td>2025 年</td><td>38.5-45 萬噸</td><td>全台最大垃圾山</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="alert alert-danger">
+    <strong>掩埋場全面飽和</strong>
+    除大里掩埋場外，后里與烏日掩埋場亦已全面飽和，台中市幾乎沒有任何緩衝空間可以暫存無法焚化的垃圾。
+  </div>
+
+  <h3>焚化爐「不務正業」</h3>
+  <p>台中市焚化廠大量接收外縣市事業廢棄物，導致本市家戶垃圾處理空間遭到排擠。其中烏日焚化廠的事業廢棄物焚燒量暴增兩倍以上，引發市議會與民間強烈質疑：焚化爐究竟是為市民服務，還是成了外縣市與事業單位的垃圾處理場？</p>
+</section>
+
+<!-- Section 2 -->
+<section class="section" id="sec2">
+  <div class="section-header">
+    <div class="section-number">2</div>
+    <h2>三座焚化廠現況</h2>
+  </div>
+
+  <div class="plant-card">
+    <h3>文山焚化廠（南屯區）</h3>
+    <div class="plant-meta">
+      <span>1995 年竣工</span>
+      <span>運轉超過 30 年</span>
+      <span>設備嚴重老化</span>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-card">
+        <div class="stat-value">600</div>
+        <div class="stat-label">現有設計處理量（噸/日）</div>
+      </div>
+      <div class="stat-card" style="border-color: var(--primary-light);">
+        <div class="stat-value">900</div>
+        <div class="stat-label">新廠設計處理量（噸/日）</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">94.32 億</div>
+        <div class="stat-label">BOT 經費</div>
+      </div>
+    </div>
+    <h4>BOT 重建計畫</h4>
+    <ul>
+      <li>BOT 案延宕 7 年，終於在 2025 年底簽約</li>
+      <li>得標者：<strong>台泥達環聯盟</strong>，金額 94 億 3,200 萬元</li>
+      <li>預計 2026 年動工、2029 年底完工、2030 年正式營運</li>
+    </ul>
+    <h4>新廠規格提升</h4>
+    <ul>
+      <li>兩座新爐：500 噸 + 400 噸，日處理量提升至 900 噸（<strong>+50%</strong>）</li>
+      <li>發電效率從 15% 提升至 25% 以上</li>
+      <li>空氣污染物排放減少 <strong>44%-90%</strong></li>
+    </ul>
+  </div>
+
+  <div class="plant-card">
+    <h3>后里焚化廠</h3>
+    <div class="plant-meta">
+      <span>2000 年竣工</span>
+      <span>設計處理量 900 噸/日</span>
+      <span>發電量 22.6 MW</span>
+    </div>
+    <p>后里焚化廠為台中市最大的焚化設施，但設備同樣面臨老化問題。改建計畫排定在文山廠完成之後啟動，以避免同時停爐造成處理量能崩潰。</p>
+  </div>
+
+  <div class="plant-card">
+    <h3>烏日焚化廠</h3>
+    <div class="plant-meta">
+      <span>2004 年運轉</span>
+      <span>設計處理量 900 噸/日</span>
+      <span>發電量 26.2 MW</span>
+    </div>
+    <p>2024 年 9 月 BOT 合約到期，正式回歸台中市政府自營。然而回歸後即被發現事業廢棄物焚燒量暴增，遭市議會與環保團體批評嚴重排擠市民家戶垃圾處理量能。</p>
+    <div class="alert alert-warning">
+      <strong>事業廢棄物爭議</strong>
+      烏日廠事業廢棄物處理量暴增兩倍以上，成為台中市垃圾量能缺口惡化的重要原因之一。
+    </div>
+  </div>
+
+  <div class="alert alert-success">
+    <strong>三廠轉型願景</strong>
+    台中市政府規劃將三座焚化廠全部轉型為再生能源電廠，完成後年發電量預計超過 6 億度，同時大幅降低污染排放，實現「垃圾變黃金」的循環經濟目標。
+  </div>
+</section>
+
+<!-- Section 3 -->
+<section class="section" id="sec3">
+  <div class="section-header">
+    <div class="section-number">3</div>
+    <h2>應急措施與短期對策</h2>
+  </div>
+
+  <h3>垃圾打包計畫</h3>
+  <p>2025 年 11 月啟動垃圾打包計畫，試圖將無法焚化的垃圾暫時打包儲存，以緩解掩埋場壓力。然而計畫推出後即遭文山地區居民強烈抗議，認為打包垃圾將長期堆置於社區周邊，產生惡臭與衛生問題。最終計畫在抗議壓力下中止，僅完成 <strong>0.4%</strong> 的預定目標。</p>
+
+  <h3>SRF 固體再生燃料計畫</h3>
+  <p>台中市政府投入 <strong>3 億元</strong>推動 SRF（Solid Recovered Fuel）固體再生燃料計畫，預計於 2026 年 7 月啟動。SRF 技術將廢棄物中的可燃成分（塑膠、紙類、纖維等）製成替代燃料，供應水泥廠或發電廠使用，可有效減少進入焚化爐或掩埋場的垃圾量。</p>
+
+  <h3>2026 年 5 月處理費大幅調漲</h3>
+  <p>為抑制外縣市事業廢棄物湧入並反映實際處理成本，台中市政府於 2026 年 5 月起大幅調漲垃圾處理費：</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>項目</th><th>調漲幅度</th><th>說明</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>事業廢棄物</td><td style="color:var(--danger);font-weight:700;">+46%</td><td>反映處理成本，抑制事業廢棄物湧入</td></tr>
+        <tr><td>跨縣市廢棄物</td><td style="color:var(--danger);font-weight:700;">+55%</td><td>大幅提高外縣市進入門檻</td></tr>
+        <tr><td>下水道污泥</td><td style="color:var(--danger);font-weight:700;">+312%</td><td>過去費率嚴重偏低，一次性校正</td></tr>
+        <tr><td>家戶垃圾</td><td style="color:var(--primary);font-weight:700;">凍漲</td><td>市民生活不受影響</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>此外，新增「高熱值廢棄物」分類，針對塑膠、橡膠、纖維等高熱值事業廢棄物另行計費，費率為 <strong>9,610 元/噸</strong>，以更精準反映不同廢棄物類型的處理成本。</p>
+</section>
+
+<!-- Section 4 -->
+<section class="section" id="sec4">
+  <div class="section-header">
+    <div class="section-number">4</div>
+    <h2>廚餘危機</h2>
+  </div>
+
+  <div class="alert alert-danger">
+    <strong>非洲豬瘟衝擊廚餘處理路線</strong>
+    2025 年 10 月，台中市梧棲區爆發全台首例非洲豬瘟（ASF），重創台中廚餘處理體系。
+  </div>
+
+  <p>台中市過去廚餘處理以「養豬」為主要去化路線。然而非洲豬瘟爆發後，為防止疫情透過廚餘傳播，全面禁止廚餘養豬，導致每日約 <strong>280 噸</strong>的廚餘瞬間失去處理管道，成為垃圾危機之外的另一重大缺口。</p>
+
+  <div class="stat-grid">
+    <div class="stat-card danger">
+      <div class="stat-value">280 噸/日</div>
+      <div class="stat-label">廚餘新增處理缺口</div>
+    </div>
+  </div>
+
+  <h3>政治後果</h3>
+  <p>由於防疫與廚餘處理的連續失誤，台中市政府農業局長與環保局長雙雙遭到免職，凸顯此次危機的嚴重程度與政治衝擊。廚餘問題至今仍是台中市環保體系的重大挑戰，亟需建設專用的廚餘生質能源處理設施。</p>
+</section>
+
+<!-- Section 5 -->
+<section class="section" id="sec5">
+  <div class="section-header">
+    <div class="section-number">5</div>
+    <h2>非法棄置與環保犯罪</h2>
+  </div>
+
+  <p>當合法處理管道不足，非法棄置便成為地下經濟的溫床。台中市近年查獲的環保犯罪案件揭示了一個令人震驚的「集團式系統性犯罪」網路。</p>
+
+  <h3>犯罪產業鏈結構</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>層級</th><th>角色</th><th>運作方式</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>上游</strong></td><td>產源</td><td>事業單位將廢棄物交給非法清運業者，以低於合法處理費用的價格「解決」廢棄物</td></tr>
+        <tr><td><strong>中游</strong></td><td>非法車隊</td><td>非法清運業者以車隊跨縣市運輸，利用夜間偷倒於農地、山坡地、河川地</td></tr>
+        <tr><td><strong>下游</strong></td><td>土地仲介</td><td>掮客媒合閒置土地地主，以租金利誘提供土地作為非法棄置場</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>犯罪規模與範圍</h3>
+  <p>非法棄置遍及台中多個行政區：<strong>大雅、龍井、沙鹿、豐原、神岡</strong>，犯罪網路更擴及<strong>南投、彰化、雲林、嘉義</strong>等鄰近縣市，形成中台灣規模最大的跨縣市環保犯罪鏈。</p>
+
+  <p>2025 年至 2026 年間，環保警察與地檢署聯合破獲多起重大案件，累計 <strong>104 人遭到起訴</strong>。</p>
+
+  <h3>科技執法成效</h3>
+  <p>台中市政府近年導入科技執法手段，於 131 至 133 年（民國）期間累計裁罰 <strong>5,762 件</strong>環保違規案件，罰款金額達 <strong>712 萬元</strong>。雖有成效，但相較於非法棄置的暴利，罰款金額仍被批評過低、嚇阻力不足。</p>
+</section>
+
+<!-- Section 6 -->
+<section class="section" id="sec6">
+  <div class="section-header">
+    <div class="section-number">6</div>
+    <h2>跨縣市合作困境</h2>
+  </div>
+
+  <p>垃圾處理從來不是單一縣市的問題，但各縣市的本位主義使得區域合作困難重重。台中市原本協助南投縣每日處理 110 噸垃圾，但隨著自身量能日趨不足，已逐步減少代燒量。</p>
+
+  <div class="alert alert-warning">
+    <strong>高雄調漲效應</strong>
+    高雄市率先調漲廢棄物處理費後，大量外縣市事業廢棄物轉往費率較低的台中市，進一步加劇台中的處理壓力。
+  </div>
+
+  <h3>各縣市代燒政策比較</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>項目</th><th>台北市</th><th>高雄市</th><th>台中市</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>代燒限制</td><td>限制 3% 以內</td><td>設互惠條件</td><td>收費但爭議大</td></tr>
+        <tr><td>政策立場</td><td>嚴格控管</td><td>對等互利</td><td>被動承受</td></tr>
+        <tr><td>主要問題</td><td>量能充足、無壓力</td><td>主動調控</td><td>外縣市湧入、量能不足</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>台中市在這場跨縣市的垃圾博弈中處於最弱勢的位置——量能不足卻持續接收外縣市廢棄物，直到 2026 年 5 月的大幅調漲，才算是跨出主動調控的第一步。</p>
+</section>
+
+<!-- Section 7 -->
+<section class="section" id="sec7">
+  <div class="section-header">
+    <div class="section-number">7</div>
+    <h2>未來十年關鍵時程表</h2>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-dot active"></div>
+      <div class="timeline-year">2026</div>
+      <div class="timeline-content">
+        <ul>
+          <li>文山焚化廠 BOT 重建正式動工</li>
+          <li>SRF 固體再生燃料計畫 7 月啟動</li>
+          <li>5 月起事業廢棄物處理費大幅調漲</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2027</div>
+      <div class="timeline-content">
+        <ul>
+          <li>SRF 計畫持續運作，評估擴大規模</li>
+          <li>文山廠建設中，進入主體結構施工階段</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2029 底</div>
+      <div class="timeline-content">
+        <ul>
+          <li>文山焚化廠新廠完工</li>
+          <li>進入試運轉與驗收階段</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2030</div>
+      <div class="timeline-content">
+        <ul>
+          <li>文山焚化廠新廠正式營運（+300 噸/日淨增量）</li>
+          <li>垃圾山壓力開始緩解</li>
+          <li>三廠合計日處理量提升至 2,400 噸</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2030-2033</div>
+      <div class="timeline-content">
+        <ul>
+          <li>后里焚化廠改建計畫啟動</li>
+          <li>設計規劃與 BOT 招標作業</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2033-2036</div>
+      <div class="timeline-content">
+        <ul>
+          <li>烏日焚化廠改建計畫啟動</li>
+          <li>三廠轉型為再生能源電廠的最後一哩路</li>
+        </ul>
+      </div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="timeline-year">2036 前後</div>
+      <div class="timeline-content">
+        <ul>
+          <li>三座焚化廠全部汰換完成</li>
+          <li>年發電量超過 6 億度目標達成</li>
+          <li>台中市垃圾處理進入循環經濟新紀元</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>時間點</th><th>里程碑</th><th>處理量能變化</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>2026</td><td>文山動工、SRF 啟動、費率調漲</td><td>維持 2,100 噸/日</td></tr>
+        <tr><td>2027</td><td>SRF 持續運作</td><td>SRF 分流部分廢棄物</td></tr>
+        <tr><td>2029 底</td><td>文山完工</td><td>試運轉</td></tr>
+        <tr><td>2030</td><td>文山營運</td><td>提升至 2,400 噸/日</td></tr>
+        <tr><td>2030-2033</td><td>后里改建啟動</td><td>視工期安排調整</td></tr>
+        <tr><td>2033-2036</td><td>烏日改建啟動</td><td>三廠逐步升級</td></tr>
+        <tr><td>2036 前後</td><td>三廠全數汰換完成</td><td>全面提升 + 再生能源</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Section 8 -->
+<section class="section" id="sec8">
+  <div class="section-header">
+    <div class="section-number">8</div>
+    <h2>解決方案分析</h2>
+  </div>
+
+  <h3>短期方案（2026-2028）</h3>
+  <ul>
+    <li><strong>SRF 計畫全面推動：</strong>將高熱值可燃廢棄物轉化為固體再生燃料，分流焚化壓力</li>
+    <li><strong>費率調漲抑制外流：</strong>透過價格機制減少外縣市事業廢棄物湧入</li>
+    <li><strong>加速垃圾山去化：</strong>優先處理大里掩埋場積存垃圾</li>
+  </ul>
+
+  <h3>中期方案（2029-2032）</h3>
+  <ul>
+    <li><strong>文山新廠上線：</strong>日處理量從 600 噸提升至 900 噸，淨增 300 噸/日</li>
+    <li><strong>推動隨袋徵收：</strong>從源頭減量，降低垃圾產生量</li>
+    <li><strong>廚餘能源化設施：</strong>建設生質能源廠，將廚餘轉化為沼氣發電</li>
+  </ul>
+
+  <h3>長期方案（2033-2036）</h3>
+  <ul>
+    <li><strong>三廠全面升級：</strong>后里、烏日依序完成改建</li>
+    <li><strong>循環經濟產業鏈：</strong>建立從回收、再利用到再製造的完整產業鏈</li>
+    <li><strong>AI 智慧分選：</strong>導入人工智慧分選技術，提升資源回收效率</li>
+    <li><strong>零廢棄目標：</strong>朝向廢棄物最小化、資源化最大化邁進</li>
+  </ul>
+
+  <h3>各方案優缺點比較</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>方案</th><th>優點</th><th>缺點</th><th>可行性</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>SRF 固體再生燃料</td>
+          <td>技術成熟、可快速啟動、減少焚化壓力</td>
+          <td>去化端（水泥廠等）需求量有限、品質管控困難</td>
+          <td>高</td>
+        </tr>
+        <tr>
+          <td>處理費調漲</td>
+          <td>價格機制直接有效、增加市府收入</td>
+          <td>可能引發非法棄置增加、業者反彈</td>
+          <td>高（已實施）</td>
+        </tr>
+        <tr>
+          <td>隨袋徵收</td>
+          <td>源頭減量效果顯著（台北減量 30-40%）</td>
+          <td>需全面基礎設施配套、政治阻力大</td>
+          <td>中</td>
+        </tr>
+        <tr>
+          <td>廚餘生質能源化</td>
+          <td>一舉解決廚餘去化與能源需求</td>
+          <td>建設期長（3-5 年）、投資成本高</td>
+          <td>中</td>
+        </tr>
+        <tr>
+          <td>AI 智慧分選</td>
+          <td>大幅提升回收率、降低人力需求</td>
+          <td>初期投資大、技術在地化需時間</td>
+          <td>中長期</td>
+        </tr>
+        <tr>
+          <td>循環經濟產業鏈</td>
+          <td>根本解決方案、創造經濟價值</td>
+          <td>需跨部門、跨產業長期推動</td>
+          <td>長期</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Section 9 -->
+<section class="section" id="sec9">
+  <div class="section-header">
+    <div class="section-number">9</div>
+    <h2>與其他縣市比較</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>比較項目</th><th>台北市</th><th>高雄市</th><th>台中市</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>焚化廠數量</strong></td>
+          <td>4 座</td>
+          <td>4 座</td>
+          <td>3 座</td>
+        </tr>
+        <tr>
+          <td><strong>處理量能</strong></td>
+          <td>充足（量能有餘裕）</td>
+          <td>大致平衡</td>
+          <td>嚴重不足（缺口 200+ 噸/日）</td>
+        </tr>
+        <tr>
+          <td><strong>掩埋場狀況</strong></td>
+          <td>尚有空間</td>
+          <td>部分飽和</td>
+          <td>全面飽和 + 垃圾山</td>
+        </tr>
+        <tr>
+          <td><strong>隨袋徵收</strong></td>
+          <td>已實施（2000 年起）</td>
+          <td>未實施</td>
+          <td>未實施</td>
+        </tr>
+        <tr>
+          <td><strong>代燒政策</strong></td>
+          <td>嚴格限制 3% 以內</td>
+          <td>設互惠條件</td>
+          <td>收費但管控不足</td>
+        </tr>
+        <tr>
+          <td><strong>主要挑戰</strong></td>
+          <td>設備老化更新</td>
+          <td>事業廢棄物管理</td>
+          <td>量能不足 + 垃圾山 + 事廢湧入</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p>從比較中可以清楚看出，台中市在焚化量能、掩埋場空間、源頭減量政策（隨袋徵收）三個面向均處於六都中較弱勢的位置。台北市早在 2000 年就實施隨袋徵收，成效顯著；台中市至今仍未推動，源頭減量幾乎停滯。</p>
+</section>
+
+<!-- Section 10 -->
+<section class="section" id="sec10">
+  <div class="section-header">
+    <div class="section-number">10</div>
+    <h2>環保團體與公民觀點</h2>
+  </div>
+
+  <div class="compare-grid">
+    <div class="compare-card">
+      <div class="card-header">看守台灣協會</div>
+      <div class="card-body">
+        <p><strong>核心主張：</strong>零廢棄才是正解</p>
+        <ul>
+          <li>反對持續興建焚化爐，認為焚化爐是「零廢棄的敵人」</li>
+          <li>主張優先推動源頭減量、回收再利用</li>
+          <li>批評 BOT 模式讓業者需要「餵飽」焚化爐，反而抑制減量動機</li>
+          <li>倡議「零廢棄軟體」——制度面改革比硬體建設更重要</li>
+        </ul>
+      </div>
+    </div>
+    <div class="compare-card">
+      <div class="card-header">主婦聯盟</div>
+      <div class="card-body">
+        <p><strong>核心主張：</strong>隨袋徵收刻不容緩</p>
+        <ul>
+          <li>長期倡議台中市推動隨袋徵收</li>
+          <li>引用台北經驗：實施後垃圾量減少 30-40%</li>
+          <li>認為免費丟垃圾等於「鼓勵浪費」</li>
+          <li>主張搭配完善回收體系同步推動</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>核心爭議焦點</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>爭議問題</th><th>正方觀點</th><th>反方觀點</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>焚化爐是解方還是問題？</strong></td>
+          <td>現階段唯一能大量處理垃圾的設施，升級後可減污發電</td>
+          <td>焚化爐保障了「產生垃圾的權利」，阻礙零廢棄推動</td>
+        </tr>
+        <tr>
+          <td><strong>台中是否已成垃圾集散地？</strong></td>
+          <td>收費代燒是合理的區域合作，有助財務平衡</td>
+          <td>外縣市廢棄物排擠市民權益，台中不該當「垃圾接收站」</td>
+        </tr>
+        <tr>
+          <td><strong>BOT 透明度夠嗎？</strong></td>
+          <td>BOT 引進民間效率，政府監督即可</td>
+          <td>BOT 合約條件不透明，利潤歸業者、風險歸市民</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- Section 11 -->
+<section class="section" id="sec11">
+  <div class="section-header">
+    <div class="section-number">11</div>
+    <h2>結論與建議</h2>
+  </div>
+
+  <div class="alert alert-danger">
+    <strong>未來十年最大風險：文山廠若再延宕</strong>
+    文山焚化廠 BOT 重建案已延宕 7 年，若新廠無法如期於 2029 年底完工、2030 年營運，台中市的垃圾危機將在未來十年持續惡化，大里垃圾山可能突破 60 萬噸，後續后里、烏日的改建時程也將全面推遲。文山廠如期完工是所有解決方案的關鍵前提。
+  </div>
+
+  <h3>關鍵行動：三管齊下</h3>
+
+  <div class="compare-grid">
+    <div class="compare-card">
+      <div class="card-header" style="background:var(--primary-light);">源頭減量</div>
+      <div class="card-body">
+        <ul>
+          <li>儘速推動隨袋徵收</li>
+          <li>強化資源回收分類</li>
+          <li>推動減塑、減包裝政策</li>
+          <li>學校與社區環境教育</li>
+        </ul>
+      </div>
+    </div>
+    <div class="compare-card">
+      <div class="card-header" style="background:var(--primary);">焚化升級</div>
+      <div class="card-body">
+        <ul>
+          <li>確保文山廠如期完工</li>
+          <li>三廠依序完成現代化改建</li>
+          <li>轉型再生能源電廠</li>
+          <li>嚴格管控事業廢棄物比例</li>
+        </ul>
+      </div>
+    </div>
+    <div class="compare-card">
+      <div class="card-header" style="background:var(--primary-dark);">循環經濟</div>
+      <div class="card-body">
+        <ul>
+          <li>SRF 固體再生燃料產業化</li>
+          <li>廚餘生質能源化</li>
+          <li>AI 智慧分選技術導入</li>
+          <li>建立循環經濟產業鏈</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <h3>市民可以做什麼？</h3>
+  <ol>
+    <li><strong>落實垃圾分類：</strong>正確分類廚餘、資源回收物、一般垃圾，減少進入焚化爐的垃圾量</li>
+    <li><strong>源頭減量：</strong>自備環保袋、餐具，減少一次性用品使用</li>
+    <li><strong>支持隨袋徵收：</strong>理解「使用者付費」原則，支持政策推動</li>
+    <li><strong>監督政府：</strong>關注焚化廠改建進度、BOT 合約執行、環保預算使用</li>
+    <li><strong>檢舉非法棄置：</strong>發現可疑廢棄物傾倒行為，撥打環保局檢舉專線</li>
+  </ol>
+</section>
+
+<!-- Sources -->
+<section class="section" id="sources">
+  <div class="section-header">
+    <div class="section-number">&#9733;</div>
+    <h2>資料來源</h2>
+  </div>
+
+  <div class="sources">
+    <ol>
+      <li>台中市政府環境保護局 — <a href="https://www.epb.taichung.gov.tw/" target="_blank" rel="noopener">https://www.epb.taichung.gov.tw/</a></li>
+      <li>行政院環境部 — <a href="https://www.moenv.gov.tw/" target="_blank" rel="noopener">https://www.moenv.gov.tw/</a></li>
+      <li>台中市議會質詢紀錄 — <a href="https://www.议会.taichung.gov.tw/" target="_blank" rel="noopener">台中市議會官網</a></li>
+      <li>自由時報：台中垃圾危機系列報導 — <a href="https://www.ltn.com.tw/" target="_blank" rel="noopener">https://www.ltn.com.tw/</a></li>
+      <li>聯合報：台中焚化廠 BOT 報導 — <a href="https://udn.com/" target="_blank" rel="noopener">https://udn.com/</a></li>
+      <li>中央社：非洲豬瘟衝擊廚餘處理報導 — <a href="https://www.cna.com.tw/" target="_blank" rel="noopener">https://www.cna.com.tw/</a></li>
+      <li>環境資訊中心 — <a href="https://e-info.org.tw/" target="_blank" rel="noopener">https://e-info.org.tw/</a></li>
+      <li>看守台灣協會 — <a href="https://www.taiwanwatch.org.tw/" target="_blank" rel="noopener">https://www.taiwanwatch.org.tw/</a></li>
+      <li>主婦聯盟環境保護基金會 — <a href="https://www.huf.org.tw/" target="_blank" rel="noopener">https://www.huf.org.tw/</a></li>
+      <li>台中市政府新聞局：垃圾處理費率調整公告 — <a href="https://www.taichung.gov.tw/" target="_blank" rel="noopener">https://www.taichung.gov.tw/</a></li>
+      <li>公共電視：我們的島——台中垃圾山專題 — <a href="https://ourisland.pts.org.tw/" target="_blank" rel="noopener">https://ourisland.pts.org.tw/</a></li>
+      <li>台灣循環經濟與創新轉型協會 — <a href="https://www.ceita.org.tw/" target="_blank" rel="noopener">https://www.ceita.org.tw/</a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>台中市垃圾處理危機與未來十年解決方案（2026-2036）&mdash; 報告日期：2026 年 5 月</p>
+  <p style="margin-top:8px;opacity:0.7;">本報告資料來源為公開新聞報導與政府公告，僅供參考研究使用</p>
+</footer>
+
+<!-- Back to Top -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="回到頂部">&#8679;</button>
+
+<script>
+  // Back to top button visibility
+  const btn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 400) {
+      btn.classList.add('show');
+    } else {
+      btn.classList.remove('show');
+    }
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
